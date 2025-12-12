@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -62,7 +62,147 @@
         <a href="/balance_details">Balance_History</a>
 
         <a href="/logout">Logout</a>
+
+
     </div>
+    <div class="d-flex">
+        <a href="{% url 'login' %}" class="btn btn-outline-light btn-sm me-2">Login</a>
+        <a href="{% url 'signup' %}" class="btn btn-primary btn-sm">Sign Up</a>
+
+    </div>
+</body>
+
+</html> -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Website</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Navbar styling */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 25px;
+            background: linear-gradient(90deg, #5dbccf, #3b9ab2);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            border-radius: 0 0 15px 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        /* Navigation links */
+        .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Auth buttons */
+        .auth-buttons a {
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 20px;
+            margin-left: 8px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .auth-buttons .login {
+            border: 2px solid white;
+            color: white;
+            background: transparent;
+        }
+
+        .auth-buttons .login:hover {
+            background-color: white;
+            color: #3b9ab2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .auth-buttons .signup {
+            background-color: white;
+            color: #3b9ab2;
+        }
+
+        .auth-buttons .signup:hover {
+            background-color: #3b9ab2;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Container */
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .container h1 {
+            color: #3b9ab2;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="navbar">
+        <!-- Left links -->
+        <div class="nav-links">
+            <a href="/userhome">Home</a>
+            <a href="/profile">Profile</a>
+            <a href="/deposite_withdraw">Transactions</a>
+            <a href="/current_balance">Check Balance</a>
+            <a href="/balance_details">Balance History</a>
+
+        </div>
+
+        <!-- Right buttons -->
+        <div class="auth-buttons">
+            <a href="{% url 'login' %}" class="login">Login</a>
+            <a href="{% url 'signup' %}" class="signup">Sign Up</a>
+
+            <br>
+            <br>
+            <a href="/logout" class="login" style="margin-top: 9px;">Logout</a>
+        </div>
+
+    </div>
+
 </body>
 
 </html>

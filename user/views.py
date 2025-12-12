@@ -1,6 +1,8 @@
 from django.shortcuts import render
 from signup.models import signup_master
 from user.models import Transaction
+from django.contrib.auth import logout as auth_logout
+from django.shortcuts import redirect
     
 
 # Create your views here.
@@ -47,3 +49,7 @@ def balance_details(request):
 
      return render(request,'balance_history.html', {'total_deposit':total_deposit,'data':obj,'data1':ob})
 
+
+def logout_view(request):
+    auth_logout(request)
+    return redirect('login')
