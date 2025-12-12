@@ -12,7 +12,7 @@ def login(request):
         request.session["mobile_no"]=ob.mobile_no 
         request.session["account_no"]=ob.account_no 
         if ob.status==1: 
-            return redirect('userhome.html') 
+            return redirect('userhome') 
         else: 
             msg="Waiting for the admin conformation....!!!" 
             return render(request,'login.html',{'msg':msg}) 

@@ -15,13 +15,18 @@ def deposite_withdraw(request):
      account_no=request.session.get('account_no') 
      ob=signup_master.objects.get(account_no=account_no)  
      if request.method=="POST": 
-          amount=request.POST.get('amount')
+          amount=request.POST.get('amt')
           print ( request.POST )  
           if request.POST['TransactionType'] == 'Deposit' : 
                type = 'Deposit' 
           else :  
                type = 'Withdraw' 
-               obj=Transaction.objects.create(account_no = ob , amount=amount, type = type ) 
+               
+          Transaction.objects.create(
+               account_no = ob , 
+               amount=amount,
+               type = type 
+               ) 
           ob.save() 
           return render(request,'transaction.html',{'msg':f'{type} sucess'}) 
      return render(request,'transaction.html') 
